@@ -1,1 +1,4 @@
 .kimchi/
+.env
+.env.*
+!.env.example

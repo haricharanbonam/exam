@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Webcam from "react-webcam";
 import axios from "axios";
+import { DETECT_URL } from "../config";
 
 const videoConstraints = {
   width: 1280,
@@ -38,7 +39,7 @@ function SnapshotCamera({ userId, testId, onSuspiciousActivity }) {
           formData.append("testId", testId);
 
           const response = await axios.post(
-            "http://127.0.0.1:8000/detect",
+            DETECT_URL,
             formData,
             {
               headers: {

@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 const API = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: API_BASE_URL,
   withCredentials: true, // Send cookies like refresh token
 });
 
@@ -26,7 +27,7 @@ API.interceptors.response.use(
       originalRequest._retry = true;
       try {
         const res = await axios.post(
-          "http://localhost:3000/user/refresh-token",
+          `${API_BASE_URL}/user/refresh-token`,
           {},
           { withCredentials: true }
         );

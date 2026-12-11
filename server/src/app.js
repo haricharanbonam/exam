@@ -19,17 +19,15 @@ dns.setServers(['1.1.1.1','8.8.8.8']);
 
 const app = express();
 
-// app.use() //used for middleware and conifgurations
-// app.use(
-//   cors({
-//     origin: process.env.CORS_ORIGIN,
-//     credentials: true,
-//   }),
-// );
+app.set("trust proxy", 1);
+
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
+  : ["http://localhost:5173"];
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   })
 );

@@ -1,4 +1,5 @@
 from collections import defaultdict
+import threading
 import cv2
 import numpy as np
 
@@ -14,6 +15,8 @@ with open(coco_names, 'r') as f:
 net = cv2.dnn.readNet(yolo_weights, yolo_cfg)
 layer_names = net.getLayerNames()
 output_layers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers().flatten()]
+# OpenCV dnn.Net is not thread-safe across concurrent setInput/forward calls
+_net_lock = threading.Lock()
 
 # Allowed classes
 ALLOWED_CLASSES = {"person", "cell phone", "laptop", "tvmonitor", "mouse", "keyboard", "bottle"}
@@ -28,8 +31,9 @@ def detect_objects_from_file(image_path):
 
     # Create input blob
     blob = cv2.dnn.blobFromImage(image, 1 / 255.0, (416, 416), (0, 0, 0), swapRB=True, crop=False)
-    net.setInput(blob)
-    outs = net.forward(output_layers)
+    with _net_lock:
+        net.setInput(blob)
+        outs = net.forward(output_layers)
 
     boxes = []
     confidences = []
