@@ -1,0 +1,13 @@
+{$SITE_ADDRESS::80} {
+    handle_path /api/* {
+        reverse_proxy server:3000
+    }
+
+    handle /detect {
+        reverse_proxy object-detection:8000
+    }
+
+    handle {
+        reverse_proxy client:80
+    }
+}
