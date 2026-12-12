@@ -15,7 +15,7 @@ const server = app.listen(PORT, () => {
 
 server.on("error", (err) => {
   if (err.code === "EADDRINUSE") {
-    console.error(`❌ Port ${PORT} is already in use!`);
+    console.error(`❌ Port ${PORT} is already in use`);
     process.exit(1);
   } else {
     console.error(err);
